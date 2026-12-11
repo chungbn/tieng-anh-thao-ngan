@@ -257,13 +257,14 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .rbar { height: 12px; border-radius: 99px; background: var(--line); margin-top: 10px; overflow: hidden; }
 .rbar i { display: block; height: 100%; background: var(--leaf); border-radius: inherit; }
 .chip[data-say] { font: inherit; font-weight: 800; color: var(--ink); }
-.rbox { min-height: 1.3em; font-size: clamp(44px, 13vw, 76px); display: grid; place-items: center; }
-.rword { font-family: var(--display); font-weight: 800; letter-spacing: 2px; line-height: 1.1; overflow-wrap: anywhere; }
+.rbox { min-height: 1.3em; font-size: clamp(88px, 26vw, 152px); display: grid; place-items: center; }
+.rword { font-family: var(--display); font-weight: 800; letter-spacing: 2px; line-height: 1.1; text-wrap: balance; }
 .rbox.gone .rword { visibility: hidden; }
 .rbox.gone::after { content: "❓"; position: absolute; font-size: .7em; }
 .rbox { position: relative; }
-.rletters { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-.rletters span { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 11vw, 64px); line-height: 1.1; padding: 0 4px; border-bottom: 4px solid var(--line); transition: color .15s, border-color .15s; }
+.rletters { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 28px; margin-top: 8px; }
+.rletters .wg { display: inline-flex; gap: .05em; font-weight: inherit; }
+.rletters span { font-family: var(--display); font-weight: 800; font-size: clamp(80px, 22vw, 128px); line-height: 1.1; padding: 0 .04em; border-bottom: 4px solid var(--line); transition: color .15s, border-color .15s; }
 .rletters span.lit { color: var(--sky); border-color: var(--sun); }
 .rletters .sp { width: 18px; }
 .rvi { margin: 6px 0 0; color: var(--muted); font-weight: 700; }
@@ -271,7 +272,7 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .opts.o3 .opt { min-height: 110px; align-content: center; gap: 4px; }
 .opts.o3 .opt .pic { font-size: clamp(48px, 14vw, 72px); }
 .opts.o1 { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
-.opt.rw { min-height: 70px; font-size: clamp(28px, 8vw, 38px); letter-spacing: 1px; }
+.opt.rw { min-height: 110px; font-size: clamp(56px, 16vw, 76px); letter-spacing: 1px; line-height: 1.1; overflow-wrap: normal; text-wrap: balance; }
 .rchip { padding: 6px 14px; font-family: var(--display); font-size: 18px; }
 .aopts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .aopt { display: grid; gap: 8px; }
@@ -279,13 +280,17 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .aopt .play small { font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--muted); }
 .aopt .play.on { border-color: var(--sun); background: var(--bg); }
 .opt.pickb { min-height: 52px; padding: 6px; font-family: var(--display); font-weight: 800; font-size: 18px; }
+.rletters.miss .gap:empty::before { content: "\200b"; }
 .rletters.miss .gap { min-width: .62em; border-bottom: 4px dashed var(--muted); color: var(--leaf); }
 .rletters.miss .gap.now { border-bottom-style: solid; border-color: var(--sun); background: var(--bg); border-radius: 8px 8px 0 0; }
 .rletters.miss .gap.fill { border-bottom-style: solid; border-color: var(--leaf); }
 .rletters.miss.done span { color: var(--leaf); }
 .ltiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 10px; max-width: 460px; margin: 0 auto; }
+.scloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin: 0 auto; padding: 20px 14px; background: var(--card); border: 3px solid var(--ink); border-radius: 60px 70px 64px 74px / 50px 46px 56px 48px; box-shadow: var(--shadow); }
+.scloud .opt.ltile { width: 64px; flex: none; }
+.scloud .opt.ltile.used { opacity: .25; }
 .opt.ltile { min-height: 72px; padding: 4px; font-family: var(--display); font-weight: 800; font-size: clamp(32px, 9vw, 42px); }
-.opt .wlab { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--leaf); overflow-wrap: anywhere; }
+.opt .wlab { display: block; max-width: 100%; font-family: var(--display); font-weight: 800; font-size: 40px; color: var(--leaf); overflow-wrap: anywhere; }
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-bottom: 18px; }
 .pick { text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 14px; padding: 8px 12px; box-shadow: var(--shadow); min-width: 0; }
 .pick b { font-family: var(--display); font-size: 18px; display: block; line-height: 1.15; }
@@ -1150,6 +1155,7 @@ function caseMem(u) {
      hộp ≥ 4 → nhìn nhanh 1,5 giây rồi:   chọn hình                          chọn tiếng đọc đúng
      xen kẽ mọi mức → điền chữ còn thiếu:  nhìn hình                          nghe đọc
        (thiếu 1 chữ ở hộp 0–1, 2 chữ ở hộp 2–3, 3 chữ ở hộp ≥ 4)
+     hộp ≥ 2 → thỉnh thoảng xếp chữ cái:  nhìn hình                          nghe đọc   (mọi chữ của từ bị xáo trộn)
    Phương án nhiễu luôn là từ có mặt chữ giống từ đúng (cùng chữ đầu, chữ cuối, độ dài) để bé phải nhìn cả từ. */
 const RD_GAP = [0, 1, 2, 4, 7, 14, 30];   // số ngày tới lần ôn sau, theo hộp
 const RD_KNOWN = 4;                       // từ hộp này trở lên coi như đã thuộc
@@ -1211,6 +1217,7 @@ function readHome() {
         <div><b>🔊 Chữ với tiếng đọc</b>Làm quen từ mới bằng tiếng đọc → nghe chọn từ → đọc từ chọn tiếng đọc đúng. Không có tranh.</div>
         <div><b>🎯 Từ na ná nhau</b>Các phương án trông giống nhau (book, black, baby) nên con phải nhìn kỹ cả từ</div>
         <div><b>⚡ Nhìn nhanh</b>Từ đã thuộc chỉ hiện 1,5 giây để con đọc nhanh hơn</div>
+        <div><b>☁️ Xếp chữ cái</b>Các chữ cái của từ bị xáo trộn trong đám mây, con nhìn hình hoặc nghe rồi xếp lại thành từ đúng. Dành cho từ con đã gặp.</div>
         <div><b>🧩 Điền chữ còn thiếu</b>Từ bị che 1 đến 3 chữ, con nhìn hình hoặc nghe đọc rồi chọn chữ cái điền vào. Từ càng thuộc càng thiếu nhiều chữ.</div>
       </div>
       <p class="xmeta">Mỗi câu chữ chỉ đi với tranh hoặc với tiếng đọc, không có cả hai, để con nhớ mặt chữ chứ không đoán theo tranh. Bấm 👀 Xem lại ở bài nhìn nhanh thì từ đó chưa được tính là thuộc. Phạm vi từ:</p>
@@ -1234,8 +1241,11 @@ function readSession() {
   const lvl = x => !st[x.en] || st[x.en].b < 2 ? 0 : st[x.en].b < RD_KNOWN ? 1 : 2;
   // Khoảng 1/3 số câu là dạng điền chữ còn thiếu, số chữ thiếu tăng theo mức (1–3)
   const steps = shuffle(list.map((x, i) => {
-    const m = mods[i], l = lvl(x), miss = Math.random() < RD_MISS && missSlots(x.en, l + 1).length;
-    return miss ? { x, m, k: "miss" + m, n: l + 1 } : { x, m, k: RD_K[m][l] };
+    const m = mods[i], l = lvl(x), r = Math.random();
+    // Sắp xếp chữ cái: chỉ cho từ đã gặp (hộp ≥ 2), từ 3–10 chữ cái
+    if (l >= 1 && r < RD_SCR && /^[a-z]{3,10}$/i.test(x.en.replace(/ /g, ""))) return { x, m, k: "scr" + m };
+    if (r < RD_SCR + RD_MISS && missSlots(x.en, l + 1).length) return { x, m, k: "miss" + m, n: l + 1 };
+    return { x, m, k: RD_K[m][l] };
   }));
   // Từ mới: thẻ làm quen (cùng nhánh) trước, câu hỏi nằm cách đó vài bước
   for (const x of fresh) {
@@ -1247,7 +1257,8 @@ function readSession() {
 
 // Dạng bài theo nhánh và mức (hộp 0–1, 2–3, ≥4)
 const RD_K = { P: ["read", "pick", "flashP"], A: ["hear", "match", "flashA"] };
-const RD_MISS = .35;                       // tỉ lệ câu điền chữ còn thiếu
+const RD_MISS = .3;                        // tỉ lệ câu điền chữ còn thiếu
+const RD_SCR = .2;                         // tỉ lệ câu sắp xếp chữ cái (unscramble), với từ đã gặp
 // Chọn vị trí các chữ bị che: chỉ che chữ cái, luôn chừa lại ít nhất 2 chữ để bé nhận ra từ
 function missSlots(w, n) {
   const pos = [...w].map((c, i) => /[a-z]/i.test(c) ? i : -1).filter(i => i >= 0);
@@ -1277,7 +1288,26 @@ const RD_SAY = {
   flashA: "Từ sẽ hiện thật nhanh. Con đọc rồi chọn tiếng đọc đúng.",
   missP: "Từ bị thiếu chữ. Con nhìn hình, rồi chọn chữ còn thiếu.",
   missA: "Từ bị thiếu chữ. Con nghe, rồi chọn chữ còn thiếu.",
+  scrP: "Các chữ cái bị xáo trộn. Con nhìn hình, rồi xếp lại thành từ đúng.",
+  scrA: "Các chữ cái bị xáo trộn. Con nghe, rồi xếp lại thành từ đúng.",
 };
+// Chữ từ vựng to gấp đôi; từ dài thì tự thu nhỏ vừa khung, không bị ngắt giữa từ
+function fitRead() {
+  const fit = (box, txt) => {
+    for (let n = 0; n < 4 && box.scrollWidth > box.clientWidth + 1; n++) {
+      const r = box.clientWidth / box.scrollWidth * .97;
+      txt.forEach(t => t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * r + "px");
+    }
+  };
+  const run = () => {
+    // Nhóm chữ của từ dài nhất phải vừa một dòng
+    $app.querySelectorAll(".rletters").forEach(b => { const all = [...b.querySelectorAll("span")]; for (let n = 0; n < 4; n++) { const w = Math.max(...[...b.querySelectorAll(".wg")].map(g => g.scrollWidth)); if (w <= b.clientWidth + 1) break; all.forEach(t => t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * b.clientWidth / w * .97 + "px"); } });
+    $app.querySelectorAll(".rbox").forEach(b => fit(b, [b]));
+    $app.querySelectorAll(".opt.rw").forEach(b => fit(b, [b]));
+    $app.querySelectorAll(".opt .wlab").forEach(b => fit(b, [b]));
+  };
+  run(); document.fonts?.ready.then(run);
+}
 function readRun(R) {
   const back = () => go(readHome);
   if (R.i >= R.steps.length) return readDone(R);
@@ -1288,7 +1318,9 @@ function readRun(R) {
   const told = R.told.has(k);
   const intro = then => { if (!told) { R.told.add(k); speakSeq([{ en: false, t: RD_SAY[k] }]); if (then) setTimeout(then, 3800); } else if (then) then(); };
   const word = `<span class="rword">${esc(x.en)}</span>`;
-  const letters = `<div class="rletters">${[...x.en].map(c => c === " " ? `<i class="sp"></i>` : `<span>${esc(c)}</span>`).join("")}</div>`;
+  // Mỗi từ là một nhóm chữ không ngắt; cụm nhiều từ thì xuống dòng giữa các từ
+  const groups = cell => { let i = 0; return x.en.split(" ").map(w => { const g = `<b class="wg">${[...w].map(c => cell(c, i++)).join("")}</b>`; i++; return g; }).join(""); };
+  const letters = `<div class="rletters">${groups(c => `<span>${esc(c)}</span>`)}</div>`;
   // Chữ sáng lần lượt từ trái sang phải khi máy đọc, để bé chỉ tay theo
   const lit = () => {
     $app.querySelectorAll(".rletters span").forEach((s, j) => { s.classList.remove("lit"); setTimeout(() => s.classList.add("lit"), 120 * j); });
@@ -1299,7 +1331,7 @@ function readRun(R) {
   if (k === "introP" || k === "introA") {
     $app.innerHTML = `${top}<div class="prompt"><h3>🌱 Từ mới</h3>${k === "introP" ? `<div class="big">${pic(x.e)}</div>` : ""}${letters}
       <div class="row">${k === "introA" ? `<button class="btn" id="say">🔊 Nghe lại</button>` : ""}<button class="btn primary" id="ok">Con nhớ rồi →</button></div></div>`;
-    document.getElementById("back").onclick = back;
+    document.getElementById("back").onclick = back; fitRead();
     document.getElementById("ok").onclick = next;
     if (k === "introA") { document.getElementById("say").onclick = lit; intro(() => alive("say")() && lit()); }
     else intro();
@@ -1320,23 +1352,29 @@ function readRun(R) {
   const optPool = R.pool.length > 8 ? R.pool : examCtx(EXAM.eow, EXAM.sg).all.filter(isPic);
 
   // Điền chữ còn thiếu: nhánh tranh chỉ có hình, nhánh tiếng chỉ có tiếng đọc
-  if (k === "missP" || k === "missA") {
-    const gaps = missSlots(x.en, n || 1), need = gaps.map(i => x.en[i].toLowerCase());
-    const tiles = missTiles(need, x, optPool);
+  // Sắp xếp chữ cái (Look and UNSCRAMBLE): mọi chữ là ô trống, các chữ cái xáo trộn trong đám mây, mỗi chữ dùng một lần
+  const scr = k === "scrP" || k === "scrA";
+  if (k === "missP" || k === "missA" || scr) {
+    const gaps = scr ? [...x.en].map((c, i) => c === " " ? -1 : i).filter(i => i >= 0) : missSlots(x.en, n || 1), need = gaps.map(i => x.en[i].toLowerCase());
+    let tiles = scr ? shuffle(need) : missTiles(need, x, optPool);
+    if (scr && tiles.join("") === need.join("")) tiles = [...tiles.slice(1), tiles[0]];
     let at = 0, wrong = 0, locked = false;
-    const slots = [...x.en].map((c, i) => c === " " ? `<i class="sp"></i>` : gaps.includes(i) ? `<span class="gap" data-g="${i}"></span>` : `<span>${esc(c)}</span>`).join("");
-    $app.innerHTML = `${top}<div class="prompt"><h3>Chọn ${gaps.length > 1 ? `${gaps.length} chữ còn thiếu, lần lượt từ trái sang phải` : "chữ còn thiếu"}</h3>
-      ${k === "missP" ? `<div class="big">${pic(x.e)}</div>` : `<button class="speaker" id="say" aria-label="Nghe lại">🔊</button>`}
+    const slots = groups((c, i) => gaps.includes(i) ? `<span class="gap" data-g="${i}"></span>` : `<span>${esc(c)}</span>`);
+    const title = scr ? "Xếp các chữ cái thành từ đúng" : `Chọn ${gaps.length > 1 ? `${gaps.length} chữ còn thiếu, lần lượt từ trái sang phải` : "chữ còn thiếu"}`;
+    const tileHtml = tiles.map(c => `<button class="opt ltile" data-c="${c}">${c}</button>`).join("");
+    $app.innerHTML = `${top}<div class="prompt"><h3>${title}</h3>
+      ${m === "P" ? `<div class="big">${pic(x.e)}</div>` : `<button class="speaker" id="say" aria-label="Nghe lại">🔊</button>`}
       <div class="rletters miss">${slots}</div></div>
-      <div class="ltiles">${tiles.map(c => `<button class="opt ltile" data-c="${c}">${c}</button>`).join("")}</div>`;
-    document.getElementById("back").onclick = back;
+      ${scr ? `<div class="scloud">${tileHtml}</div>` : `<div class="ltiles">${tileHtml}</div>`}`;
+    document.getElementById("back").onclick = back; fitRead();
     const mark = () => $app.querySelectorAll(".rletters .gap").forEach((g, j) => g.classList.toggle("now", j === at));
     mark();
-    if (k === "missA") { document.getElementById("say").onclick = () => speak(x.en); intro(() => alive("say")() && !locked && speak(x.en)); }
+    if (m === "A") { document.getElementById("say").onclick = () => speak(x.en); intro(() => alive("say")() && !locked && speak(x.en)); }
     else intro();
     $app.querySelectorAll(".ltile").forEach(b => b.onclick = () => {
       if (locked) return;
       if (b.dataset.c !== need[at]) { wrong++; beep(false); b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); return; }
+      if (scr) { b.classList.add("used"); b.disabled = true; }
       const g = $app.querySelector(`.gap[data-g="${gaps[at]}"]`);
       g.textContent = x.en[gaps[at]]; g.classList.add("fill");
       at++; mark();
@@ -1370,7 +1408,7 @@ function readRun(R) {
     opts = `<div class="opts o3">${list.map((w, j) => `<button class="opt" data-j="${j}" aria-label="Hình ${j + 1}">${pic(w.e)}</button>`).join("")}</div>`;
   }
   $app.innerHTML = `${top}<div class="prompt">${prompt}</div>${opts}`;
-  document.getElementById("back").onclick = back;
+  document.getElementById("back").onclick = back; fitRead();
   if (k === "hear") { document.getElementById("say").onclick = () => speak(x.en); intro(() => alive("say")() && !locked && speak(x.en)); }
   else intro();
   $app.querySelectorAll(".play[data-p]").forEach(b => b.onclick = () => {
@@ -1392,7 +1430,7 @@ function readRun(R) {
     $app.querySelectorAll(".opt").forEach(o => o.disabled = true);
     const wb = document.getElementById("wbox"); if (wb) wb.classList.remove("gone");
     // Phản hồi giữ đúng nhánh: nhánh tranh hiện chữ dưới tranh (không đọc), nhánh tiếng đọc lại từ (không tranh)
-    if (m === "P" && k !== "pick") b.insertAdjacentHTML("beforeend", `<span class="wlab">${esc(x.en)}</span>`);
+    if (m === "P" && k !== "pick") { b.insertAdjacentHTML("beforeend", `<span class="wlab">${esc(x.en)}</span>`); fitRead(); }
     if (m === "A") speak(x.en);
     record(wrong, helped);
     setTimeout(() => { if (document.body.contains(b)) next(); }, wrong ? 2000 : 1400);
