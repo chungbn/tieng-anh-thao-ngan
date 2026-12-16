@@ -290,6 +290,80 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .scloud .opt.ltile { width: 64px; flex: none; }
 .scloud .opt.ltile.used { opacity: .25; }
 .opt.ltile { min-height: 72px; padding: 4px; font-family: var(--display); font-weight: 800; font-size: clamp(32px, 9vw, 42px); }
+/* ---- Game luyện đọc từ ---- */
+.gscore { flex: none; font-family: var(--display); font-weight: 800; font-size: 20px; background: var(--card); border-radius: 99px; padding: 4px 12px; box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
+.gscore.up { animation: pop .4s; }
+.gscore.big { display: inline-block; font-size: 30px; padding: 6px 20px; margin: 4px 0 8px; }
+.gtag { display: inline-block; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 99px; padding: 2px 12px; margin-bottom: 6px; }
+.gfx { position: fixed; z-index: 60; pointer-events: none; transform: translate(-50%, -50%); font-size: 60px; animation: gfx 1.2s ease-out forwards; }
+.gfx.pts { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--leaf); animation-name: gfxdown; }
+@keyframes gfxdown { 0% { opacity: 0; } 25% { opacity: 1; scale: 1.2; } 100% { opacity: 0; translate: 0 50px; } }
+.gfx.combo { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--tomato); white-space: nowrap; }
+@keyframes gfx { 0% { opacity: 0; scale: .4; } 25% { opacity: 1; scale: 1.15; } 100% { opacity: 0; translate: 0 -90px; scale: 1; } }
+.stage { position: relative; border-radius: 26px; padding: 16px 12px; overflow: hidden; }
+@keyframes bob { from { translate: 0 -6px; } to { translate: 0 6px; } }
+@keyframes swim { 0% { translate: -8px 0; rotate: -3deg; } 100% { translate: 8px 0; rotate: 3deg; } }
+@keyframes wobble { 0%, 100% { rotate: 0deg; } 25% { rotate: -8deg; } 75% { rotate: 8deg; } }
+/* Bắn bóng bay: tranh nằm trong quả bóng có dây, bóng lơ lửng */
+.g-balloon { background: linear-gradient(#d7ecff, #f3f9ff); padding-bottom: 44px; }
+.g-balloon .opt { border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%; aspect-ratio: 5 / 6; min-height: 0; position: relative; overflow: visible; animation: bob 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.8s); border-width: 3px; }
+.g-balloon .opt:nth-child(3n+1) { background: #ffe0e6; border-color: #ff9fb2; }
+.g-balloon .opt:nth-child(3n+2) { background: #e2f6d9; border-color: #8fd27a; }
+.g-balloon .opt:nth-child(3n) { background: #fff3c4; border-color: #f2c94c; }
+.g-balloon .opt::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 36px; background: #8a94a8; }
+.g-balloon .opt.ok { animation: rise 1.3s ease-in forwards; }
+@keyframes rise { to { translate: 0 -40px; scale: 1.08; } }
+/* Câu cá: tranh trên mình con cá bơi trong ao */
+.g-fish { background: linear-gradient(#bfe6ff, #7cc7f2); padding-left: 30px; }
+.g-fish .opts.o3 { gap: 34px; }
+.g-fish .opt { position: relative; overflow: visible; border-radius: 55% 45% 45% 55% / 50%; background: #ffd9a8; border-color: #f0a65a; animation: swim 2.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.7s); }
+.g-fish .opt::before { content: ""; position: absolute; left: -26px; top: 50%; width: 30px; height: 40px; margin-top: -20px; background: #f0a65a; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.g-fish .opt.ok { animation: jump .9s ease-out; }
+@keyframes jump { 40% { translate: 0 -26px; rotate: -8deg; } }
+/* Ếch nhảy lá sen: từ nằm trên lá sen, ếch chờ ở bờ */
+.g-lily { background: linear-gradient(#a9dcf5, #7ec3e8); padding-bottom: 70px; }
+.g-lily .opt.rw { background: #c6eba6; border-color: #78b85a; border-radius: 50% / 50%; animation: bob 3s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1s); }
+.g-lily .opt.rw:nth-child(odd) { margin-right: 22px; }
+.g-lily .opt.rw:nth-child(even) { margin-left: 22px; }
+.g-lily .opt.ok::after { content: "🐸"; position: absolute; font-size: 48px; right: 12px; top: -18px; animation: land .5s ease-out; }
+.g-lily .opt.rw { position: relative; overflow: visible; }
+.frogseat { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; font-size: 52px; animation: bob 1.2s ease-in-out infinite alternate; }
+@keyframes land { from { translate: -60px 120px; scale: .6; } 60% { translate: 0 -20px; scale: 1.2; } }
+/* Chuột thò đầu: chú chuột thò lên cầm từ */
+.g-mole { background: linear-gradient(#e2f5cf, #c3e3a2); }
+.g-mole .opt.rw { position: relative; overflow: hidden; padding-left: 64px; padding-right: 64px; border-color: #8a6a4a; border-bottom-width: 8px; }
+.g-mole .mole { position: absolute; left: 10px; bottom: 6px; font-style: normal; font-size: 46px; line-height: 1; animation: peek 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
+@keyframes peek { 0%, 100% { translate: 0 60%; } 30%, 70% { translate: 0 0; } }
+/* Mở quà / Trứng nở: bấm loa nghe từng hộp quà, quả trứng */
+.g-gift { background: linear-gradient(#ffe9f0, #fff7d6); }
+.g-egg { background: linear-gradient(#fff6dc, #f3e3b8); }
+.stage .aopt .play .gi { font-size: 52px; line-height: 1; display: block; }
+.stage .aopt .play.on .gi { animation: wobble .6s ease-in-out 2; }
+.stage .aopt .play.won .gi { animation: pop .5s; }
+.g-egg .aopt .play { border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; }
+/* Hứng táo chữ: táo mang chữ rơi chậm từ trên cây xuống, chạm để hứng */
+.g-apple { height: 300px; background: linear-gradient(#e4f6d6 0 60px, #f7fbef 60px); padding: 0; }
+.g-apple::before { content: "🌳🌳🌳🌳"; position: absolute; top: -18px; left: 0; right: 0; text-align: center; font-size: 56px; letter-spacing: -8px; opacity: .6; }
+.g-apple::after { content: "🧺"; position: absolute; bottom: 4px; left: 50%; translate: -50% 0; font-size: 44px; opacity: .8; }
+.g-apple .ltiles { display: block; position: absolute; inset: 0; max-width: none; }
+.g-apple .opt.ltile { position: absolute; left: var(--x); top: 0; width: 58px; height: 58px; min-height: 0; margin-left: -29px; font-size: 32px; border-radius: 50%; background: #ff8a80; border-color: #e5554a; color: #fff; animation: drop var(--p) linear infinite; animation-delay: var(--d); }
+.g-apple .opt.ltile:nth-child(even) { margin-top: 20px; }
+@keyframes drop { from { translate: 0 40px; } to { translate: 0 200px; } }
+/* Bong bóng chữ: chữ trong bong bóng nổi lơ lửng dưới nước */
+.g-bubble { background: linear-gradient(#bfe9ff, #8fd3f7); padding: 20px 12px; }
+.g-bubble .opt.ltile { border-radius: 50%; aspect-ratio: 1; background: radial-gradient(circle at 30% 30%, #fff 0 18%, #e8f7ff 40%, #c9ecff); border-color: #fff; animation: bob 2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.6s); }
+/* Đoàn tàu chữ: chữ lên từng toa, xếp xong tàu chạy */
+.rletters.train .wg:last-child::after { content: "🚂"; font-size: clamp(44px, 12vw, 80px); line-height: 1.2; align-self: flex-end; margin-left: .05em; }
+.rletters.train span { border: 3px solid var(--ink); border-bottom: 9px dotted var(--ink); border-radius: 10px 10px 4px 4px; background: #fff3c4; padding: 0 .06em; }
+.rletters.train span:nth-child(3n+1) { background: #ffe0e6; }
+.rletters.train span:nth-child(3n+2) { background: #dff3ff; }
+.rletters.train .gap.now { background: var(--sun); }
+.rletters.train.done { animation: chug 1.6s ease-in .5s forwards; }
+@keyframes chug { 20% { translate: 6px 0; } to { translate: -110vw 0; } }
+.g-train { background: linear-gradient(#f7efe2, #ecdcc2); }
+.crates .opt.ltile { background: #e8b77a; border-color: #9a6b3a; color: #4a2f12; border-radius: 8px; }
+.crates .opt.ltile.used { opacity: .25; }
+@media (prefers-reduced-motion: reduce) { .stage *, .gfx, .rletters.train.done { animation: none !important; } }
 .opt .wlab { display: block; max-width: 100%; font-family: var(--display); font-weight: 800; font-size: 40px; color: var(--leaf); overflow-wrap: anywhere; }
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-bottom: 18px; }
 .pick { text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 14px; padding: 8px 12px; box-shadow: var(--shadow); min-width: 0; }
@@ -1213,6 +1287,7 @@ function readHome() {
     <div class="paper" style="margin-top:22px">
       <b>Con luyện thế nào?</b>
       <div class="plan">
+        <div><b>🎮 Học mà chơi</b>Mỗi dạng bài có 2 game: bắn bóng bay, câu cá, ếch nhảy lá sen, chuột thò đầu, mở quà, trứng nở, hứng táo chữ, bong bóng chữ, đoàn tàu chữ, mây chữ. Đúng ngay được 10 điểm, đúng liền 3 câu được thưởng thêm.</div>
         <div><b>🖼️ Chữ với tranh</b>Làm quen từ mới bằng tranh → đọc từ chọn hình → nhìn hình chọn từ. Không có tiếng đọc.</div>
         <div><b>🔊 Chữ với tiếng đọc</b>Làm quen từ mới bằng tiếng đọc → nghe chọn từ → đọc từ chọn tiếng đọc đúng. Không có tranh.</div>
         <div><b>🎯 Từ na ná nhau</b>Các phương án trông giống nhau (book, black, baby) nên con phải nhìn kỹ cả từ</div>
@@ -1252,7 +1327,7 @@ function readSession() {
     const i = steps.findIndex(s => s.x === x);
     steps.splice(Math.max(0, i - 2), 0, { x, m: steps[i].m, k: "intro" + steps[i].m });
   }
-  return { pool, steps, i: 0, firstOk: 0, asked: 0, again: new Set(), told: new Set() };
+  return { pool, steps, i: 0, firstOk: 0, asked: 0, again: new Set(), told: new Set(), pts: 0, combo: 0, gc: {} };
 }
 
 // Dạng bài theo nhánh và mức (hộp 0–1, 2–3, ≥4)
@@ -1308,15 +1383,55 @@ function fitRead() {
   };
   run(); document.fonts?.ready.then(run);
 }
+/* Mỗi dạng bài có 2 game, các câu cùng dạng lần lượt đổi game. Luật chơi và cách tính hộp giữ nguyên,
+   game chỉ đổi hình thức: tranh/tiếng của từ vẫn theo đúng nhánh, hình trang trí (bóng bay, ếch, quà…) không phải là từ. */
+const RD_FAM = { read: "pic", flashP: "pic", pick: "word", hear: "word", match: "aud", flashA: "aud", missP: "miss", missA: "miss", scrP: "scr", scrA: "scr" };
+const RD_GAMES = {
+  pic: [{ id: "balloon", t: "🎈 Bắn bóng bay", fx: "💥" }, { id: "fish", t: "🎣 Câu cá", fx: "🎣" }],
+  word: [{ id: "lily", t: "🐸 Ếch nhảy lá sen", fx: "🐸" }, { id: "mole", t: "🐹 Chuột thò đầu", fx: "⭐" }],
+  aud: [{ id: "gift", t: "🎁 Mở quà", icon: "🎁", win: "🧸", fx: "🎉" }, { id: "egg", t: "🥚 Trứng nở", icon: "🥚", win: "🐣", fx: "✨" }],
+  miss: [{ id: "apple", t: "🍎 Hứng táo chữ", fx: "🧺" }, { id: "bubble", t: "🫧 Bong bóng chữ", fx: "✨" }],
+  scr: [{ id: "train", t: "🚂 Đoàn tàu chữ", fx: "🚂" }, { id: "cloud", t: "☁️ Mây chữ", fx: "🌈" }],
+};
+// Hiệu ứng emoji bay lên tại một phần tử
+function gfx(el, t, cls = "") {
+  if (!el) return;
+  const r = el.getBoundingClientRect(), s = document.createElement("span");
+  s.className = "gfx " + cls; s.textContent = t;
+  s.style.left = r.left + r.width / 2 + "px"; s.style.top = r.top + r.height / 2 + "px";
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1300);
+}
 function readRun(R) {
   const back = () => go(readHome);
   if (R.i >= R.steps.length) return readDone(R);
   const { x, m, k, retry, n } = R.steps[R.i];
-  const top = `<div class="game-top"><button class="btn back" id="back" aria-label="Quay lại">←</button><div class="dots">${R.steps.map((_, j) => `<i class="${j < R.i ? "done" : j === R.i ? "now" : ""}"></i>`).join("")}</div></div>`;
+  const top = `<div class="game-top"><button class="btn back" id="back" aria-label="Quay lại">←</button><div class="dots">${R.steps.map((_, j) => `<i class="${j < R.i ? "done" : j === R.i ? "now" : ""}"></i>`).join("")}</div><span class="gscore" id="gs">⭐ ${R.pts || 0}</span></div>`;
+  // Chọn game cho câu này: mỗi dạng luân phiên 2 game (game đầu tiên ngẫu nhiên)
+  const fam = RD_FAM[k], stp = R.steps[R.i];
+  if (fam && stp.g == null) { R.gc ??= {}; R.gc[fam] ??= Math.round(Math.random()); stp.g = R.gc[fam]++ % 2; }
+  const G = fam ? RD_GAMES[fam][stp.g] : null;
+  const gtag = G ? `<div class="gtag">${G.t}</div>` : "";
+  // Điểm game: đúng ngay +10, chuỗi đúng từ 3 câu +5 thưởng; làm lại vẫn được +3
+  const reward = (el, wrong, helped) => {
+    const ok = !wrong && !helped && !retry;
+    R.combo = ok ? (R.combo || 0) + 1 : 0;
+    const add = ok ? 10 + (R.combo >= 3 ? 5 : 0) : 3;
+    R.pts = (R.pts || 0) + add;
+    if (G) gfx(el, G.fx);
+    const gs = document.getElementById("gs");
+    if (gs) { gs.textContent = `⭐ ${R.pts}`; gs.classList.remove("up"); void gs.offsetWidth; gs.classList.add("up"); gfx(gs, `+${add}`, "pts"); }
+    if (R.combo >= 3) gfx(document.querySelector(".prompt h3"), `🔥 ${R.combo} câu liền!`, "combo");
+  };
   const next = () => { R.i++; go(() => readRun(R)); };
   // Lần đầu gặp mỗi dạng trong lượt: đọc hướng dẫn bằng tiếng Việt (onend: đọc xong thì làm tiếp)
   const told = R.told.has(k);
-  const intro = then => { if (!told) { R.told.add(k); speakSeq([{ en: false, t: RD_SAY[k] }]); if (then) setTimeout(then, 3800); } else if (then) then(); };
+  // Lần đầu gặp dạng bài: đọc tên game + hướng dẫn; lần đầu gặp game kia của cùng dạng: chỉ đọc tên game
+  const gname = G ? G.t.replace(/^\S+\s/, "") : "";
+  const intro = then => {
+    if (!told) { R.told.add(k); if (G) R.told.add(G.id); speakSeq([{ en: false, t: (gname ? gname + ". " : "") + RD_SAY[k] }]); if (then) setTimeout(then, 4300); }
+    else if (G && !R.told.has(G.id)) { R.told.add(G.id); speakSeq([{ en: false, t: gname + "!" }]); if (then) setTimeout(then, 1600); }
+    else if (then) then();
+  };
   const word = `<span class="rword">${esc(x.en)}</span>`;
   // Mỗi từ là một nhóm chữ không ngắt; cụm nhiều từ thì xuống dòng giữa các từ
   const groups = cell => { let i = 0; return x.en.split(" ").map(w => { const g = `<b class="wg">${[...w].map(c => cell(c, i++)).join("")}</b>`; i++; return g; }).join(""); };
@@ -1361,11 +1476,15 @@ function readRun(R) {
     let at = 0, wrong = 0, locked = false;
     const slots = groups((c, i) => gaps.includes(i) ? `<span class="gap" data-g="${i}"></span>` : `<span>${esc(c)}</span>`);
     const title = scr ? "Xếp các chữ cái thành từ đúng" : `Chọn ${gaps.length > 1 ? `${gaps.length} chữ còn thiếu, lần lượt từ trái sang phải` : "chữ còn thiếu"}`;
-    const tileHtml = tiles.map(c => `<button class="opt ltile" data-c="${c}">${c}</button>`).join("");
-    $app.innerHTML = `${top}<div class="prompt"><h3>${title}</h3>
+    const per = S.slow ? 11 : 9;   // táo rơi chậm: mỗi vòng 9 giây
+    const tileHtml = tiles.map((c, j) => `<button class="opt ltile" data-c="${c}" style="--x:${(10 + (j + .5) / tiles.length * 80).toFixed(1)}%;--d:${(-((j * 2.3) % tiles.length) / tiles.length * per).toFixed(2)}s;--p:${per}s;--i:${j}">${c}</button>`).join("");
+    const board = G.id === "cloud" ? `<div class="scloud">${tileHtml}</div>`
+      : G.id === "train" ? `<div class="stage g-train"><div class="ltiles crates">${tileHtml}</div></div>`
+      : `<div class="stage g-${G.id}"><div class="ltiles">${tileHtml}</div></div>`;
+    $app.innerHTML = `${top}<div class="prompt">${gtag}<h3>${title}</h3>
       ${m === "P" ? `<div class="big">${pic(x.e)}</div>` : `<button class="speaker" id="say" aria-label="Nghe lại">🔊</button>`}
-      <div class="rletters miss">${slots}</div></div>
-      ${scr ? `<div class="scloud">${tileHtml}</div>` : `<div class="ltiles">${tileHtml}</div>`}`;
+      <div class="rletters miss${G.id === "train" ? " train" : ""}">${slots}</div></div>
+      ${board}`;
     document.getElementById("back").onclick = back; fitRead();
     const mark = () => $app.querySelectorAll(".rletters .gap").forEach((g, j) => g.classList.toggle("now", j === at));
     mark();
@@ -1383,7 +1502,7 @@ function readRun(R) {
       $app.querySelectorAll(".ltile").forEach(o => o.disabled = true);
       $app.querySelector(".rletters").classList.add("done");
       if (m === "A") speak(x.en);
-      record(wrong, false);
+      record(wrong, false); reward(G.id === "train" ? $app.querySelector(".rletters") : b, wrong, false);
       setTimeout(() => { if (document.body.contains(b)) next(); }, wrong ? 2000 : 1500);
     });
     return;
@@ -1394,20 +1513,21 @@ function readRun(R) {
   let wrong = 0, helped = false, locked = false, prompt, opts;
   const flash = k === "flashP" || k === "flashA";
   const wordBox = `<div class="rbox" id="wbox">${word}</div>${flash ? `<div class="row" style="margin-top:6px"><button class="btn" id="peek" hidden>👀 Xem lại</button></div>` : ""}`;
+  const wordOpts = () => `<div class="stage g-${G.id}"><div class="opts o1">${list.map((w, j) => `<button class="opt word rw" data-j="${j}" style="--i:${j}">${G.id === "mole" ? `<i class="mole" aria-hidden="true">🐹</i>` : ""}${esc(w.en)}</button>`).join("")}</div>${G.id === "lily" ? `<div class="frogseat" aria-hidden="true">🐸</div>` : ""}</div>`;
   if (k === "pick") {
     prompt = `<h3>Hình này là từ nào?</h3><div class="big">${pic(x.e)}</div>`;
-    opts = `<div class="opts o1">${list.map((w, j) => `<button class="opt word rw" data-j="${j}">${esc(w.en)}</button>`).join("")}</div>`;
+    opts = wordOpts();
   } else if (k === "hear") {
     prompt = `<h3>Nghe và chọn từ đúng</h3><button class="speaker" id="say" aria-label="Nghe lại">🔊</button>`;
-    opts = `<div class="opts o1">${list.map((w, j) => `<button class="opt word rw" data-j="${j}">${esc(w.en)}</button>`).join("")}</div>`;
+    opts = wordOpts();
   } else if (k === "match" || k === "flashA") {
     prompt = `<h3>${flash ? "⚡ Nhìn nhanh, rồi chọn tiếng đọc đúng" : "Đọc từ, rồi chọn tiếng đọc đúng"}</h3>${wordBox}`;
-    opts = `<div class="aopts">${list.map((w, j) => `<div class="aopt"><button class="play" data-p="${j}" aria-label="Nghe tiếng đọc ${j + 1}">🔊<small>${j + 1}</small></button><button class="opt pickb" data-j="${j}">Chọn ${j + 1}</button></div>`).join("")}</div>`;
+    opts = `<div class="stage g-${G.id}"><div class="aopts">${list.map((w, j) => `<div class="aopt" style="--i:${j}"><button class="play" data-p="${j}" aria-label="Nghe tiếng đọc ${j + 1}"><span class="gi">${G.icon}</span><small>🔊 ${j + 1}</small></button><button class="opt pickb" data-j="${j}">Chọn ${j + 1}</button></div>`).join("")}</div></div>`;
   } else {
     prompt = `<h3>${flash ? "⚡ Nhìn nhanh rồi chọn hình" : "Con đọc từ này, rồi chọn hình đúng"}</h3>${wordBox}`;
-    opts = `<div class="opts o3">${list.map((w, j) => `<button class="opt" data-j="${j}" aria-label="Hình ${j + 1}">${pic(w.e)}</button>`).join("")}</div>`;
+    opts = `<div class="stage g-${G.id}"><div class="opts o3">${list.map((w, j) => `<button class="opt" data-j="${j}" style="--i:${j}" aria-label="Hình ${j + 1}">${pic(w.e)}</button>`).join("")}</div></div>`;
   }
-  $app.innerHTML = `${top}<div class="prompt">${prompt}</div>${opts}`;
+  $app.innerHTML = `${top}<div class="prompt">${gtag}${prompt}</div>${opts}`;
   document.getElementById("back").onclick = back; fitRead();
   if (k === "hear") { document.getElementById("say").onclick = () => speak(x.en); intro(() => alive("say")() && !locked && speak(x.en)); }
   else intro();
@@ -1433,6 +1553,10 @@ function readRun(R) {
     if (m === "P" && k !== "pick") { b.insertAdjacentHTML("beforeend", `<span class="wlab">${esc(x.en)}</span>`); fitRead(); }
     if (m === "A") speak(x.en);
     record(wrong, helped);
+    // Hiệu ứng thắng của từng game
+    if (G.icon) { const gi = $app.querySelector(`.play[data-p="${list.indexOf(x)}"] .gi`); if (gi) { gi.textContent = G.win; gi.parentElement.classList.add("won"); } }
+    if (G.id === "lily") { const f = $app.querySelector(".frogseat"); if (f) f.hidden = true; }
+    reward(G.icon ? $app.querySelector(`.play[data-p="${list.indexOf(x)}"]`) : b, wrong, helped);
     setTimeout(() => { if (document.body.contains(b)) next(); }, wrong ? 2000 : 1400);
   });
 }
@@ -1447,6 +1571,7 @@ function readDone(R) {
     <div class="finish">
       <div class="bigstars">${[1, 2, 3].map(i => `<span style="${i <= stars ? "" : "opacity:.2;filter:grayscale(1)"}">⭐</span>`).join("")}</div>
       <h2>${en}</h2>
+      ${R.pts ? `<div class="gscore big">⭐ ${R.pts} điểm</div>` : ""}
       <p>Con đọc đúng ngay ${R.firstOk}/${R.asked} từ. 🔥 Đã luyện ${rdStreak()} ngày liên tiếp!</p>
       ${again.length ? `<div class="section-label" style="margin-top:16px">Ngày mai ôn lại — chạm để nghe</div><div class="chips" style="justify-content:center">${again.map(x => `<button class="chip rchip" data-say="${esc(x.en)}">🔊 ${esc(x.en)}</button>`).join("")}</div>` : ""}
       <div class="row"><button class="btn sun" id="more">Luyện thêm</button><button class="btn primary" id="fin">Xong</button></div>
