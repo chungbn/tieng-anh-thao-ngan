@@ -363,6 +363,9 @@ button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .g-train { background: linear-gradient(#f7efe2, #ecdcc2); }
 .crates .opt.ltile { background: #e8b77a; border-color: #9a6b3a; color: #4a2f12; border-radius: 8px; }
 .crates .opt.ltile.used { opacity: .25; }
+/* Nền game luôn sáng, nên chữ trên đó luôn màu đậm (kể cả khi máy để chế độ tối) */
+.g-balloon .opt, .g-fish .opt, .g-lily .opt.rw, .g-bubble .opt.ltile, .rletters.train span { color: #1d2742; }
+.g-bubble .opt.ltile { border-color: #7cc0e8; }
 @media (prefers-reduced-motion: reduce) { .stage *, .gfx, .rletters.train.done { animation: none !important; } }
 .opt .wlab { display: block; max-width: 100%; font-family: var(--display); font-weight: 800; font-size: 40px; color: var(--leaf); overflow-wrap: anywhere; }
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-bottom: 18px; }
